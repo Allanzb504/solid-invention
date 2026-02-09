@@ -1,0 +1,882 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GWIN HVAC — Dealer Partnership</title>
+  <meta name="description" content="GWIN HVAC dealer partnership landing page. Manufacturer-built inverter systems engineered for real-world performance, fewer callbacks, and dealer growth." />
+
+  <style>
+    :root{
+      --bg:#07060a;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.09);
+      --stroke:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.68);
+      --muted2:rgba(255,255,255,.58);
+      --accent:#8b5cf6;      /* purple */
+      --accent2:#22c55e;     /* green */
+      --warn:#f59e0b;        /* amber */
+      --shadow: 0 22px 60px rgba(0,0,0,.55);
+      --shadow2: 0 14px 40px rgba(0,0,0,.42);
+      --radius: 18px;
+      --radius2: 28px;
+      --max: 1180px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 12% 10%, rgba(139,92,246,.28) 0%, rgba(139,92,246,0) 58%),
+        radial-gradient(1100px 700px at 88% 18%, rgba(34,197,94,.18) 0%, rgba(34,197,94,0) 62%),
+        radial-gradient(900px 700px at 50% 92%, rgba(245,158,11,.12) 0%, rgba(245,158,11,0) 62%),
+        linear-gradient(180deg, #06050a 0%, #07060a 55%, #05040a 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{width:min(var(--max), calc(100% - 48px)); margin:0 auto}
+    .pill{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 14px;
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border-radius:999px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      font-size:13px;
+      color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(139,92,246,.18);
+    }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      background:rgba(7,6,10,.64);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(139,92,246,.25));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 12px 30px rgba(139,92,246,.22);
+      display:grid; place-items:center;
+      font-weight:900;
+      font-family:var(--mono);
+    }
+    .nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .navlinks{
+      display:flex; gap:18px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      color:var(--text);
+      text-decoration:none;
+      box-shadow:var(--shadow2);
+      transition:transform .12s ease, border-color .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.22)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,197,94,.55));
+      border-color:rgba(139,92,246,.35);
+      box-shadow:0 18px 50px rgba(139,92,246,.22);
+    }
+
+    /* Hero */
+    .hero{
+      padding:70px 0 30px;
+      position:relative;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:28px;
+      align-items:start;
+    }
+    h1{
+      margin:14px 0 12px;
+      font-size: clamp(38px, 4.6vw, 64px);
+      line-height:1.02;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 22px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.55;
+      max-width:54ch;
+    }
+    .hero-cta{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .micro{
+      margin-top:14px;
+      color:var(--muted2);
+      font-size:13px;
+      display:flex;
+      gap:16px; flex-wrap:wrap;
+    }
+    .micro span{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+    }
+    .micro i{
+      width:8px;height:8px;border-radius:50%;
+      background:rgba(34,197,94,.9);
+      box-shadow:0 0 0 4px rgba(34,197,94,.16);
+      display:inline-block;
+    }
+
+    /* Hero card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .top{
+      padding:20px 20px 0;
+      display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
+    }
+    .kpi{
+      padding:18px 20px 20px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .kpi .box{
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+    }
+    .kpi .box b{display:block; font-size:18px}
+    .kpi .box span{display:block; margin-top:6px; color:var(--muted); font-size:13px; line-height:1.35}
+    .chiprow{display:flex; gap:10px; flex-wrap:wrap; padding:16px 20px 20px}
+    .chip{
+      font-size:12px;
+      color:var(--muted);
+      padding:9px 10px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+    }
+    .card .glow{
+      position:absolute; inset:-60px -80px auto auto;
+      width:280px; height:280px;
+      background:radial-gradient(circle at 30% 30%, rgba(139,92,246,.55), rgba(139,92,246,0) 60%);
+      filter: blur(10px);
+      pointer-events:none;
+    }
+
+    /* Sections */
+    section{
+      padding:56px 0;
+    }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:18px; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(24px, 2.4vw, 36px);
+      letter-spacing:-.4px;
+    }
+    .lead{
+      margin:0;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+      max-width:72ch;
+    }
+
+    .tiles{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .tile{
+      grid-column: span 6;
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow:var(--shadow2);
+    }
+    .tile.small{grid-column: span 4;}
+    .tile h3{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:-.2px;
+      display:flex; gap:10px; align-items:center;
+    }
+    .badge{
+      font-size:11px;
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .tile p{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:14px;
+    }
+    .tile .cols{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    .callout{
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+    }
+    .callout b{
+      display:block; font-size:12px; letter-spacing:.25px; text-transform:uppercase;
+      color:rgba(255,255,255,.78);
+      margin-bottom:6px;
+    }
+    .callout span{color:var(--muted); font-size:13px; line-height:1.45}
+    .list{
+      margin:10px 0 0;
+      padding:0 0 0 18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    /* Dealer form */
+    .formgrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    form{
+      padding:18px;
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+    }
+    label{
+      display:block;
+      font-size:12px;
+      color:rgba(255,255,255,.75);
+      margin:10px 0 6px;
+      letter-spacing:.2px;
+    }
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.20);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .row{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    }
+    .hint{
+      color:var(--muted2);
+      font-size:12px;
+      line-height:1.45;
+      margin-top:10px;
+    }
+    .side{
+      padding:18px;
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow2);
+    }
+    .quote{
+      border-left:3px solid rgba(139,92,246,.7);
+      padding-left:12px;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+      margin:0;
+    }
+    .side .mini{
+      margin-top:14px;
+      display:grid; gap:10px;
+    }
+    .mini .item{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    footer{
+      padding:42px 0 54px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted2);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr; }
+      .formgrid{grid-template-columns:1fr;}
+      .tile{grid-column: span 12;}
+      .tile.small{grid-column: span 12;}
+      .navlinks{display:none;}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top nav -->
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">GW</div>
+          <div>
+            <div style="font-size:14px; line-height:1.1;">GWIN HVAC</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.1;">Dealer Partnership</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <a href="#why">Why GWIN</a>
+          <a href="#products">Product Line</a>
+          <a href="#features">Engineering Features</a>
+          <a href="#warranty">Warranty</a>
+          <a href="#partner">Partner With Us</a>
+        </div>
+        <a class="btn primary" href="#partner">Request Dealer Info</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <div class="wrap hero">
+      <div class="grid">
+        <div>
+          <span class="pill"><span class="dot"></span>Manufacturer-built inverter HVAC systems engineered for real-world performance</span>
+
+          <h1>Become the contractor that installs fewer problems.</h1>
+
+          <p class="sub">
+            GWIN HVAC is a manufacturer of ductless mini splits, multi-zone systems, and complete inverter ducted systems.
+            We engineered our platform to handle unstable power, extreme weather, harsh environments, and real-world installs —
+            so you spend less time on warranty work and more time growing your business.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn primary" href="#partner">Apply to Partner With GWIN</a>
+            <a class="btn" href="#features">See the Engineering</a>
+          </div>
+
+          <div class="micro">
+            <span><i></i>Wide voltage tolerance</span>
+            <span><i></i>Extreme temp performance</span>
+            <span><i></i>Corrosion protection</span>
+            <span><i></i>Service-friendly design</span>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="glow"></div>
+          <div class="top">
+            <div>
+              <div style="font-size:12px; color:var(--muted); letter-spacing:.2px; text-transform:uppercase;">Dealer outcomes</div>
+              <div style="font-size:18px; font-weight:700; margin-top:6px;">Engineered to reduce callbacks</div>
+            </div>
+            <span class="pill" style="box-shadow:none; background:rgba(0,0,0,.20);">Built • Tested • Refined</span>
+          </div>
+
+          <div class="kpi">
+            <div class="box">
+              <b>–22°F to 125°F</b>
+              <span>Extreme ambient capability for real-world climates</span>
+            </div>
+            <div class="box">
+              <b>125–265V</b>
+              <span>Wide voltage range to handle unstable power environments</span>
+            </div>
+            <div class="box">
+              <b>R-32</b>
+              <span>Future-ready refrigerant, high efficiency, simpler service</span>
+            </div>
+            <div class="box">
+              <b>High ESP</b>
+              <span>Ducted systems rated up to 0.5 in. w.c., max 1.0 in. w.c.</span>
+            </div>
+          </div>
+
+          <div class="chiprow">
+            <span class="chip">PCB refrigerant cooling</span>
+            <span class="chip">Triple PCB coating</span>
+            <span class="chip">Gold Fin coils</span>
+            <span class="chip">Self-cleaning</span>
+            <span class="chip">Installer-friendly access</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Why GWIN -->
+    <section id="why">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Why contractors partner with GWIN</h2>
+          <p class="lead">
+            You’re not just choosing another line to sell — you’re choosing fewer failures, fewer complaints, and a product
+            platform built to protect your reputation.
+          </p>
+        </div>
+
+        <div class="tiles">
+          <div class="tile small">
+            <h3>Built for unstable power <span class="badge">fewer board failures</span></h3>
+            <p>Voltage fluctuations destroy inverter systems. GWIN is engineered to stabilize electrical flow in real time.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Rural homes, overloaded panels, solar + EV charging: other brands trip faults. GWIN stays stable and keeps running.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile small">
+            <h3>Built for extreme climates <span class="badge">stronger close rate</span></h3>
+            <p>Heating down to –22°F and cooling up to 125°F isn’t a claim — it’s a design target.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Cold snap hits. Homeowners with “rated” systems call back. Your GWIN installs keep up — your phone stays quiet.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile small">
+            <h3>Built to last in harsh environments <span class="badge">less corrosion</span></h3>
+            <p>Coils and cabinets fail first in coastal and humid regions. GWIN includes corrosion-focused protection.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Coastal installs where other coils show early corrosion. GWIN holds up longer — fewer “your unit rusted” complaints.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Line -->
+    <section id="products">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Product line built for residential & light commercial</h2>
+          <p class="lead">A complete lineup covering the jobs you actually sell: single-zone, multi-zone, and whole-home ducted inverter systems.</p>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <h3>Ductless Mini Split Systems <span class="badge">Single-Zone & Multi-Zone</span></h3>
+            <p>
+              Efficient comfort with inverter modulation, quiet operation, and advanced protections — ideal for bedrooms, additions,
+              garages, multi-story homes, and light commercial spaces.
+            </p>
+            <ul class="list">
+              <li>Single-zone sizes: 9k (115V/230V), 12k (115V/230V), 18k, 24k, 36k (230V)</li>
+              <li>Multi-zone condensers: 18k / 24k / 36k / 42k (2–5 zone configurations)</li>
+              <li>Multiple indoor options: high wall, ceiling cassette, slim ducted, floor/ceiling</li>
+            </ul>
+          </div>
+
+          <div class="tile">
+            <h3>Complete Inverter Ducted Systems <span class="badge">1.5–5 Ton</span></h3>
+            <p>
+              Whole-home comfort through ductwork with high ESP capability, flexible mounting, long piping allowances,
+              and electronics protection designed to reduce after-sales maintenance.
+            </p>
+            <ul class="list">
+              <li>Capacity range: 18k–60k BTU (model dependent)</li>
+              <li>Extreme temp capability: heating –22°F | cooling 125°F</li>
+              <li>Rated ESP: 0.5 in. w.c. | Max ESP: 1.0 in. w.c.</li>
+              <li>Total piping up to 164 ft | vertical height up to 98 ft</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Features -->
+    <section id="features">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Engineering features that reduce callbacks</h2>
+          <p class="lead">
+            Each feature below is explained in contractor terms: how it works, why it matters, and the real-world scenario it solves.
+          </p>
+        </div>
+
+        <div class="tiles">
+          <!-- Voltage stability -->
+          <div class="tile">
+            <h3>Wide Voltage Stability <span class="badge">125–265V (230V models)</span></h3>
+            <p><b>How it works:</b> Anti-interference wiring + dual feedforward current control stabilizes electrical flow in real time and keeps the rotor synchronized during fluctuations.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Voltage drops and surges are a major cause of inverter and PCB failures. Stability = fewer faults and longer component life.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Old neighborhoods with overloaded panels, rural service lines, solar + EV charging. Other systems trip faults. GWIN holds stable operation.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 180 sine wave -->
+          <div class="tile">
+            <h3>180° Sine Wave Control <span class="badge">smoother compressor drive</span></h3>
+            <p><b>How it works:</b> The inverter produces a smooth sine wave cycle so the compressor motor rotates evenly and stays synchronized with the electrical signal.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Uneven pulses cause vibration, noise, inefficient operation, and added wear. Smooth control extends life and reduces complaints.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Noise-sensitive installs (bedrooms, studios). Other brands hum or vibrate. GWIN runs smoother and quieter.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extreme temps -->
+          <div class="tile">
+            <h3>Extreme Temperature Performance <span class="badge">–22°F heating | 125°F cooling</span></h3>
+            <p><b>How it works:</b> Inverter modulation and system protections are designed to keep performance stable under high heat and deep cold.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Many systems “operate” in extremes but lose efficiency fast. Stable performance protects comfort and reduces winter/summer callbacks.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Cold snap or heat wave: brand X struggles and homeowners complain. Your GWIN installs keep up — you keep your schedule.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self cleaning -->
+          <div class="tile">
+            <h3>Patented Self-Cleaning + Anti-F Drying <span class="badge">less odor & buildup</span></h3>
+            <p><b>How it works:</b> The I-Clean cycle freezes the coil, melts and rinses debris, then high-temp dries. Anti-F runs a short drying cycle after shutdown to reduce moisture.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Moisture and dust buildup leads to musty odors, mold complaints, and efficiency loss. Self-cleaning reduces maintenance issues.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Bedroom install: customer complains “it smells” on older units. GWIN reduces internal moisture — fewer odor callbacks.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PCB protections -->
+          <div class="tile">
+            <h3>PCB Protection + Refrigerant Cooling <span class="badge">lower failure rate</span></h3>
+            <p><b>How it works:</b> Vertical PCB design with refrigerant cooling reduces board temperature. Triple coating protects from insects, dust, moisture, and debris.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Heat and contamination kill electronics. Cooler, protected boards last longer and reduce after-sales service.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Hot attic installs, humid regions, or dusty properties: other boards fail early. GWIN boards are protected and cooled.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gold fin -->
+          <div class="tile">
+            <h3>Gold Fin + Hydrophilic Coil Coating <span class="badge">corrosion defense</span></h3>
+            <p><b>How it works:</b> Hydrophilic coating spreads water into a thin sheet that drains quickly (instead of droplets), improving airflow and heat transfer while reducing corrosion.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Water droplets block airflow, trap dirt and bacteria, and reduce heat exchange. Quick drainage keeps coils cleaner and more efficient.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Coastal installs where coils corrode early. GWIN’s protection extends coil life and helps avoid “your unit rusted” complaints.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- R32 -->
+          <div class="tile">
+            <h3>R-32 Refrigerant <span class="badge">future-ready & service-friendly</span></h3>
+            <p><b>How it works:</b> R-32 is a single-component refrigerant with strong heat transfer and requires ~30% less charge than R-410A.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Higher efficiency, easier servicing and charging, and better long-term regulatory outlook versus many legacy options.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Future refrigerant transitions tighten. Your installs are already aligned with the direction of the market — less disruption.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DUCTED FEATURES (after R32 as requested) -->
+          <div class="tile">
+            <h3>Ducted Feature: High External Static Pressure (ESP) <span class="badge">0.5 rated | 1.0 max in. w.c.</span></h3>
+            <p><b>How it works:</b> ESP measures how strongly the blower can push air through ductwork. Higher ESP = better airflow through long runs, tighter bends, and complex layouts.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Low ESP systems starve back rooms, create comfort complaints, and force longer runtimes. High ESP = even airflow and fewer “back room is hot” callbacks.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Replacement job with long duct runs or mobile home application: other systems can’t push air. GWIN maintains airflow and comfort room-to-room.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Ducted Feature: Flexible Installation + Long Piping <span class="badge">install flexibility</span></h3>
+            <p><b>How it works:</b> Vertical, horizontal, or inverted mounting options (upflow/downflow/left/right) with long piping allowances.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Flexibility saves labor and expands the jobs you can take — especially retrofits with tight spaces or unique duct layouts.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Attic or closet retrofit where orientation is tricky: you mount the air handler the way the job demands instead of rebuilding the space.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Ducted Feature: Service-First Access <span class="badge">faster maintenance</span></h3>
+            <p><b>How it works:</b> Easy access filter design, integrated controller layout, and quick disassembly approach reduces time spent opening the unit.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>Service time is profit. Faster access means technicians spend less time disassembling and more time completing calls.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Routine maintenance or troubleshooting: instead of fighting the unit, your tech accesses key components quickly and moves on to the next job.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Ducted Feature: Dual Communication (RS485 + 24V) <span class="badge">controls compatibility</span></h3>
+            <p><b>How it works:</b> Supports RS485 communication between GWIN products and 24V communication for compatibility with many third-party thermostats.</p>
+            <div class="cols">
+              <div class="callout">
+                <b>Why it matters</b>
+                <span>More control options means fewer limitations on installs and better integration into existing customer preferences.</span>
+              </div>
+              <div class="callout">
+                <b>Typical scenario</b>
+                <span>Customer wants a specific thermostat or integration approach: you can choose a compatible path instead of losing the job to a different brand.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Warranty -->
+    <section id="warranty">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Warranty that helps you close and protects your reputation</h2>
+          <p class="lead">Long coverage builds homeowner confidence and keeps your installs defensible over time.</p>
+        </div>
+
+        <div class="tiles">
+          <div class="tile small">
+            <h3>Registered Coverage <span class="badge">best coverage</span></h3>
+            <p>12 years compressor + 12 years parts + 7 years labor + 7 years refrigerant.</p>
+            <div class="callout">
+              <b>Typical scenario</b>
+              <span>Homeowner is comparing options. Strong coverage removes hesitation and helps you win the sale.</span>
+            </div>
+          </div>
+
+          <div class="tile small">
+            <h3>Warranty follows the equipment <span class="badge">transferable</span></h3>
+            <p>Coverage stays with the unit — regardless of who owns the home or who installed it (terms apply).</p>
+            <div class="callout">
+              <b>Typical scenario</b>
+              <span>Customer worries about “what if we move?” Transferable coverage becomes a selling advantage.</span>
+            </div>
+          </div>
+
+          <div class="tile small">
+            <h3>Built to reduce claims <span class="badge">less after-sales</span></h3>
+            <p>Electronics protection, corrosion defenses, and self-cleaning features lower service frequency long term.</p>
+            <div class="callout">
+              <b>Typical scenario</b>
+              <span>Instead of running warranty calls all season, you’re installing more systems and scaling revenue.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner -->
+    <section id="partner">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Partner with GWIN</h2>
+          <p class="lead">If you’re serious about carrying a platform engineered for performance and reliability, let’s start the conversation.</p>
+        </div>
+
+        <div class="formgrid">
+          <form onsubmit="event.preventDefault(); alert('Thanks! Your request has been captured. Replace this with your CRM / form handler.');">
+            <div class="row">
+              <div>
+                <label for="name">Full name</label>
+                <input id="name" name="name" placeholder="John Smith" required />
+              </div>
+              <div>
+                <label for="company">Company</label>
+                <input id="company" name="company" placeholder="Smith Heating & Air" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="name@company.com" required />
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" placeholder="(000) 000-0000" />
+              </div>
+            </div>
+
+            <label for="market">Primary market</label>
+            <select id="market" name="market">
+              <option>Residential</option>
+              <option>Light Commercial</option>
+              <option>Residential + Light Commercial</option>
+              <option>New Construction</option>
+              <option>Replacement Focus</option>
+            </select>
+
+            <label for="message">Tell us about your business</label>
+            <textarea id="message" name="message" placeholder="What area do you serve? What products do you install today? What are you looking for in a supplier?"></textarea>
+
+            <div style="display:flex; gap:12px; align-items:center; margin-top:14px; flex-wrap:wrap;">
+              <button class="btn primary" type="submit" style="cursor:pointer;">Request Dealer Details</button>
+              <span class="hint">Tip: connect this form to your CRM (HubSpot, Zoho, Salesforce, etc.).</span>
+            </div>
+          </form>
+
+          <div class="side">
+            <p class="quote">
+              “GWIN was engineered to handle unstable power, extreme climates, tough installs, and demanding customers —
+              so dealers spend less time on warranty work and more time growing.”
+            </p>
+
+            <div class="mini">
+              <div class="item"><b style="color:rgba(255,255,255,.86)">What you’ll get as a partner</b><br/>
+                Dealer pricing structure, product support, training alignment, and a platform engineered for fewer callbacks.
+              </div>
+              <div class="item"><b style="color:rgba(255,255,255,.86)">Who this is for</b><br/>
+                Contractors focused on quality installs, strong margins, and long-term reputation — not the cheapest box.
+              </div>
+              <div class="item"><b style="color:rgba(255,255,255,.86)">Next step</b><br/>
+                Submit the request form and our team will follow up with dealer requirements and onboarding details.
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="chip">Ductless</span>
+              <span class="chip">Multi-Zone</span>
+              <span class="chip">Inverter Ducted</span>
+              <span class="chip">R-32</span>
+              <span class="chip">High ESP</span>
+              <span class="chip">Gold Fin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+          <div>
+            <b style="color:rgba(255,255,255,.85)">GWIN HVAC</b><br/>
+            <span>Manufacturer-built inverter HVAC systems engineered for real-world performance.</span>
+          </div>
+          <div style="text-align:right;">
+            <span style="font-family:var(--mono); color:rgba(255,255,255,.72)">Dealer Partnership Landing Page</span><br/>
+            <span>Replace alerts and placeholders with your form handler and brand assets.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+```
